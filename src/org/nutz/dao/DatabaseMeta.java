@@ -67,6 +67,8 @@ public class DatabaseMeta {
             type = DB.DM_MYSQL;
         } else if (proName.contains("yashandb")) {
             type = DB.YASHAN;
+        } else if (proName.contains("iotdb")) {
+            type = DB.IOTDB;
         } else if (proName.contains("tdengine")) {
             type = DB.TDENGINE;
         } else {
@@ -174,5 +176,9 @@ public class DatabaseMeta {
 
     public boolean isYashan() {
         return DB.YASHAN == type;
+    }
+
+    public boolean isIotdb() {
+        return DB.IOTDB == type;
     }
 }
