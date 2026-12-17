@@ -262,9 +262,8 @@ public class NutDaoExecutor implements DaoExecutor, Configurable {
                 // 准备运行语句
                 ValueAdaptor[] adaptors = st.getAdaptors();
                 // 创建语句并设置参数
-                stat = conn.prepareStatement(sql, st
-                        .getContext().getResultSetType(),
-                        ResultSet.CONCUR_READ_ONLY);
+                stat = prepareQueryStatement(conn, sql, st
+                        .getContext().getResultSetType());
                 if (lastRow > 0)
                     stat.setMaxRows(lastRow);
                 afterCreateStatement(stat, st);
@@ -284,6 +283,25 @@ public class NutDaoExecutor implements DaoExecutor, Configurable {
         // 打印更详细的调试信息
         if (log.isTraceEnabled())
             log.trace("...DONE");
+    }
+
+    static PreparedStatement prepareQueryStatement(Connection conn, String sql, int resultSetType)
+            throws SQLException {
+        try {
+            return conn.prepareStatement(sql, resultSetType, ResultSet.CONCUR_READ_ONLY);
+        }
+        catch (SQLException first) {
+            if (resultSetType != ResultSet.TYPE_FORWARD_ONLY) {
+                throw first;
+            }
+            try {
+                return conn.prepareStatement(sql);
+            }
+            catch (SQLException second) {
+                first.addSuppressed(second);
+                throw first;
+            }
+        }
     }
 
     private void _runPreparedStatement(Connection conn, DaoStatement st, Object[][] paramMatrix)
