@@ -28,6 +28,7 @@ var ioc = {
 		"gbase.*" : "org.nutz.dao.impl.jdbc.gbase.GBaseJdbcExpert",
 		"sybase.*" : "org.nutz.dao.impl.jdbc.sybase.SybaseIQJdbcExpert",
 		"tdengine.*" : "org.nutz.dao.impl.jdbc.tdengine.TDengineJdbcExpert",
+		"iotdb.*" : "org.nutz.dao.impl.jdbc.iotdb.IotdbJdbcExpert",
 		"clickhouse.*" : "org.nutz.dao.impl.jdbc.clickhouse.ClickhouseJdbcExpert",
 		"xugu.*" : "org.nutz.dao.impl.jdbc.xugu.XuguJdbcExpert"
 	// ~ 映射结束

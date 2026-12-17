@@ -272,6 +272,20 @@
                 <surefire.argLine>-Dfile.encoding=UTF-8 --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED</surefire.argLine>
             </properties>
         </profile>
+        <profile>
+            <id>iotdb-it</id>
+            <properties>
+                <iotdb.jdbc.version>2.0.10</iotdb.jdbc.version>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.apache.iotdb</groupId>
+                    <artifactId>iotdb-jdbc</artifactId>
+                    <version>${iotdb.jdbc.version}</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
     </profiles>
 
     <distributionManagement>

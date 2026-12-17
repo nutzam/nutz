@@ -72,6 +72,10 @@ public enum DB {
      */
     KINGBASE,
     /**
+     * Apache IoTDB
+     */
+    IOTDB,
+    /**
      * 其他数据库
      */
     OTHER
