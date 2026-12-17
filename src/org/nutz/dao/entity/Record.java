@@ -50,12 +50,14 @@ public class Record implements Map<String, Object>, java.io.Serializable, Clonea
                 name = meta.getColumnLabel(i);
                 switch (meta.getColumnType(i)) {
                     case Types.TIMESTAMP: {
-                        re.put(name, rs.getTimestamp(i));
+                        Timestamp timestamp = rs.getTimestamp(i);
+                        re.put(name, rs.wasNull() ? null : timestamp);
                         break;
                     }
                     case Types.DATE: {// ORACLE的DATE类型包含时间,如果用默认的只有日期没有时间 from
                         // cqyunqin
-                        re.put(name, rs.getTimestamp(i));
+                        Timestamp timestamp = rs.getTimestamp(i);
+                        re.put(name, rs.wasNull() ? null : timestamp);
                         break;
                     }
                     case Types.CLOB: {
